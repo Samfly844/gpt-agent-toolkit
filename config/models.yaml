@@ -1,0 +1,8 @@
+# Tier -> tényleges OpenAI modell-azonosító mapping.
+# Env var felülírja az itteni értéket (l. .env.example és MODELS.md).
+# FIGYELEM: az alábbi konkrét modellnevek nem ellenőrzött placeholderek — l. MODELS.md.
+
+tiers:
+  sol:   gpt-5.6        # legerősebb tier — Claude opus/Fable5 megfelelő
+  luna:  gpt-5.6-mini    # közepes tier — Claude sonnet megfelelő
+  terra: gpt-5.6-nano    # leggyorsabb/legolcsóbb tier — Claude haiku megfelelő

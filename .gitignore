@@ -1,0 +1,7 @@
+.venv/
+.venv_check/
+__pycache__/
+*.pyc
+.env
+.superpowers/
+.gpt-agent-toolkit/
