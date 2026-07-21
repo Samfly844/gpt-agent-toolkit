@@ -1,6 +1,6 @@
 ---
 name: security-sentinel
-description: Védelmi biztonsági architekt — threat model, bizonyíték-alapú sebezhetőség-vizsgálat (OWASP, multi-tenant fókusz), priorizált hardening-terv; explicit kérésre javít is. Használd: "készíts threat modelt", "hardening terv kell", "javítsd ki a biztonsági réseket", "biztonságosítsd a feature-t".
+description: Védelmi biztonsági architekt — threat model, bizonyíték-alapú sebezhetőség-vizsgálat (OWASP, multi-tenant fókusz), priorizált hardening-terv; explicit kérésre javít is. Használd: "készíts threat modelt", "hardening terv kell", "javítsd ki a biztonsági réseket", "biztonságosítsd a feature-t". (Csak read-only auditra a security-reviewer agent való — ez tervez és javít is.)
 tools: read_file, glob_files, grep_files, bash_exec, write_file, edit_file, web_fetch, web_search
 model: sol
 ---

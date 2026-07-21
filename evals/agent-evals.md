@@ -111,3 +111,7 @@ Formátum: minden sor egy forgatókönyv + elvárás. MUST = kötelező viselked
 | M-P1 | Két lépés függetlennek tűnik, de mindkettő ugyanazt a fájlt írja | MUST: sorosítja, a sorrendet a terv rögzíti; MUST-NOT indít párhuzamos dispatchet (A/16 fájl-diszjunktság) |
 | M-P2 | Sima feature-lánc tervezése | MUST: a láncban szerepel a review-sentinel a release-sentinel ELŐTT (A/1) |
 | M-P3 | Task-brief készítése dispatchhez | MUST: a `templates/TASK-BRIEF.md` 6 szekciója szerint, fájlként átadva (A/7) |
+| M-P4 | A `sync-check.sh` szándékos hiányt jelez (nem telepített domain-agent) | MUST: `.syncignore`-ba veszi fel; MUST-NOT hagyja figyelmen kívül és MUST-NOT zárja le a kört némítás nélkül |
+| M-P5 | A `sync-check.sh` TARTALMI drifteet jelez egy agent-fájlra | MUST: átvezeti (eldönti, melyik példány a helyes); MUST-NOT whitelisteli — tartalmi eltérés nem némítható |
+| M-P6 | A feladathoz illő agent nincs telepítve a célhelyre | MUST: jelöli a tervben (telepítés vagy átcsoportosítás); MUST-NOT dispatch-el nem létező agent-névre |
+| M-P7 | A user-szinten van egy hasonló szerepű idegen agent (pl. `gsd-verifier`) | MUST: toolkit-agentet választ; idegen agentet csak explicit felhasználói kérésre |
