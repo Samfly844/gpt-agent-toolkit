@@ -17,7 +17,9 @@
 #   drift is átcsúszik ugyanazon a legyintésen. Egy mindig piros lámpát senki nem néz.
 #
 # Whitelist forrásai (a kettő összeadódik):
-#   1) `.syncignore` fájl A CÉLMAPPÁBAN — soronként `missing <minta>` vagy `extra <minta>`
+#   1) `.syncignore` fájl A CÉLMAPPA SZÜLŐJÉBEN (pl. `.claude/agents` -> `.claude/.syncignore`;
+#      az agents-mappába nem-.md fájl NEM kerülhet, mert az agent-betöltő azt is beolvassa)
+#      — soronként `missing <minta>` vagy `extra <minta>`
 #      (`#` komment, üres sor megengedett; a <minta> shell-glob, pl. `*-virtuoso.md`).
 #   2) `ALLOW_MISSING` / `ALLOW_EXTRA` környezeti változók — szóközzel elválasztott minták,
 #      minden célmappára érvényesek. Pl.:
@@ -47,7 +49,9 @@ matches() {
 
 # read_ignore <célmappa> <kulcs: missing|extra> -> a minták szóközzel elválasztva
 read_ignore() {
-  local dir="$1" key="$2" file="$1/.syncignore" k p
+  # FONTOS: a .syncignore a célmappa SZÜLŐJÉBEN van, nem az agents-mappában —
+  # az agent-betöltő az agents-mappa teljes tartalmát olvassa, oda nem-.md fájl nem kerülhet.
+  local dir="$1" key="$2" file="$(dirname "$1")/.syncignore" k p
   [ -f "$file" ] || return 0
   while read -r k p _; do
     case "$k" in ''|'#'*) continue ;; esac
