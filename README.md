@@ -1,6 +1,6 @@
 # gpt-agent-toolkit
 
-A [`claude-agent-toolkit`](https://github.com/Samfly844/claude-agent-toolkit) (Claude Code-os, `maestro` által vezényelt 22 subagent) portja **OpenAI modellekre**, futtatható Python-kódként az [OpenAI Agents SDK](https://github.com/openai/openai-agents-python)-ra építve.
+A [`claude-agent-toolkit`](https://github.com/Samfly844/claude-agent-toolkit) (Claude Code-os, `maestro` által vezényelt 24 subagent) portja **OpenAI modellekre**, futtatható Python-kódként az [OpenAI Agents SDK](https://github.com/openai/openai-agents-python)-ra építve.
 
 A cél: az agentek ugyanúgy viselkedjenek, mint az eredeti Claude Code-os rendszerben (ugyanaz a szerepfelosztás, ugyanazok a kapuk és invariánsok, ugyanaz a `maestro` vezénylési/tanítási/onboarding logika) — csak a futtató motor és a modell-réteg cserélődött OpenAI-ra.
 
@@ -14,7 +14,7 @@ A cél: az agentek ugyanúgy viselkedjenek, mint az eredeti Claude Code-os rends
 | Ütemezett újraindítás | Claude-session + Windows Task Scheduler (`continuity/watchdog.ps1`) | Python-folyamat + OS-ütemező (`continuity/watchdog.py`) |
 | Agent-definíciók formátuma | `.claude/agents/*.md` (YAML frontmatter + Markdown) | `agents/*.md` — **ugyanaz a formátum**, csak a `tools:`/`model:` értékek portolva |
 
-A 22 agent Markdown-fájljának **tartalma (szerepük, szabályaik, kapuik, invariánsaik) változatlan** — csak a Claude Code-specifikus eszköz- és modellnevek lettek lecserélve a fenti táblázat szerint.
+A 24 agent Markdown-fájljának **tartalma (szerepük, szabályaik, kapuik, invariánsaik) változatlan** — csak a Claude Code-specifikus eszköz- és modellnevek lettek lecserélve a fenti táblázat szerint.
 
 ## ⚠️ Fontos, mielőtt élesben használod
 
@@ -74,7 +74,7 @@ continuity/install_watchdog.sh
 ## Architektúra
 
 ```
-agents/          — 22 agent-definíció (YAML frontmatter + Markdown instructions)
+agents/          — 24 agent-definíció (YAML frontmatter + Markdown instructions)
 runtime/
   loader.py      — agents/*.md -> OpenAI Agents SDK Agent objektum
   tools.py       — function_tool implementációk (fájl-IO, bash, web, ask_user) — PROJECT_ROOT-ra sandboxolva

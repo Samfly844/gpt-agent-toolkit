@@ -11,3 +11,12 @@ Miért: a Claude Code Task-tool-alapú subagent-dispatch nincs meg az OpenAI ök
 
 ## ⚠️ Ismert korlát (build-időpontban rögzítve)
 A `config/models.yaml` és `.env.example` alapértékei (`gpt-5.6`, `gpt-5.6-mini`, `gpt-5.6-nano`) **nem ellenőrzött placeholderek** — a build időpontjában nem volt megbízható forrás a pontos OpenAI modell-azonosítókra. L. `MODELS.md`.
+
+## 2026-07-21 — 15. kör (port a kanonikus toolkitből): code-scout + review-sentinel
+
+A `Samfly844/Ai-engineering-agent-system` külső agent-rendszer gap-elemzéséből két fedetlen szerep került be, plusz egy sablon és 7 sebészi maestro-edit. Részletes indoklás és az ELUTASÍTOTT elemek listája a kanonikus `agent-toolkit/LEARNING_LOG.md` azonos dátumú bejegyzésében.
+
+- **code-scout** (ÚJ, `model: luna`) — READ-ONLY feladat-szintű felderítés `fájl:sor` bizonyítékkal; írás kizárólag a hívó által megadott jelentés-fájlba.
+- **review-sentinel** (ÚJ, `model: sol`, nincs `write_file`/`edit_file`) — független korrektség/regresszió-review + cél-visszafejtéses `PASS`/`PARTIAL`/`FAIL` verdikt; anti-önigazolás szabály: bizonyíték hiánya `PARTIAL`, nem `PASS`.
+- **templates/TASK-BRIEF.md** (ÚJ sablon) — 6 szekciós kötelező átadási brief.
+- **maestro** `[SELF]` — 7 sebészi edit (zenekar, A/1 minták, A/7 sablon-hivatkozás, A/9 review-gazda, A/13 független dispatch-prompt, A/16 **fájl-diszjunkt** párhuzamosítás, description 21→23). A port-specifikus szövegek (`.gpt-agent-toolkit/` útvonalak, `ask_user`, a runtime-alapú 🔒 folytonossági protokoll) VÁLTOZATLANOK — a portolásnál a kanonikus fájl rámásolása tilos, csak sebészi edit.
