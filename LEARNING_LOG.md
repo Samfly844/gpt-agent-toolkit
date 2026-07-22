@@ -74,3 +74,12 @@ Kiváltó eset: a 21. kör kör-limitje (B/7, max 3 definíció) miatt kimaradt 
 **Módszertani tanulság a körből:** a „mi hiányzik" kérdést háromszor is grep-pel döntöttük el, nem emlékezetből — és mindháromszor mást adott, mint a benyomás (`refaktor` → 0 találat 24 fájlban; `titok|secret` → 4 találat, egyik sem építő agent). A gap-elemzés bizonyíték-kötelessége ugyanaz, mint az agent-jelentéseké.
 
 **Marad nyitva:** (1) a user-szintű készlet 2026-07-22 05:53-as regressziója (10 fájl) — az újratelepítés előtt a kiváltó okot kell megtalálni; (2) 19. kör mini-retró #3 (a „gépileg ellenőrizhető kritérium" négy helyen él) — továbbra is csak METRICS-jelzésre nyitandó.
+
+## 2026-07-22 — repó-szinkron helyreállítás (nem tanítási kör: agent-definíció nem változott)
+
+A `Samfly844/claude-agent-toolkit` (a README-k és a CLAUDE.md szerinti kanonikus forrás) hat napra lemaradt: 2026-07-16-tól minden tanítási kör ebben a drop-in repóban futott le, és a másikba nem került át. A tartalmi ellenőrzés szerint ott **10 agent-definíció** (8 domain-specialista + `code-scout`, `review-sentinel`), 3 sablon, a `sync-check.sh` whitelist-támogatása és a 12–20. kör teljes naplója hiányzott — mind pótolva (ottani commit: `e8368ca`).
+
+**Általános tanulság — a kapu, ami nem tud megbukni, nem kapu:**
+1. Ami két helyen él, az szét fog csúszni, hacsak nincs rá **gépi** ellenőrzés. Az agent-fájlok kaptak `sync-check.sh`-t és szinkronban maradtak; a repó-szintű tükrözésre nem volt kapu, és pontosan az csúszott el. A kézi „ne felejtsd el átvezetni" szabály hat nap alatt bukott.
+2. A meglévő kapukat **negatív kontrollal kell tesztelni**: szándékosan elrontani valamit, és megnézni, hogy tényleg megbukik-e. A másik repó `repo-lint.sh`-ja szóközös útvonalon 226 hamis hibát dobott (`for f in $(...)` word splitting) — vagyis hónapok óta vagy nem futott, vagy mindig piros volt, ami ugyanaz a hatás: senki nem néz rá. (Az agent-toolkit `sync-check.sh`-ja idézőjelezett globot használ — `for f in "$CANON"/*.md` —, ezért ez a hiba itt nem áll fenn: szóközt tartalmazó célmappával futtatva helyesen működik, ellenőrizve.)
+3. A **névleges és a tényleges igazságforrás szétválása** önmagában is finding: ha a dokumentáció X-et nevezi kanonikusnak, de a munka Y-ban folyik, az elhitt szinkron rosszabb, mint a bevallott két-forrásúság.
