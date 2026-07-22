@@ -1,6 +1,6 @@
 ---
 name: qa-sentinel
-description: Tesztelési őr — teszt-stratégiát tervez és értelmes, hibát ténylegesen elkapó teszteket ír (unit/integráció/E2E), a kritikus útvonalakra és hibaágakra fókuszálva. Használd: "írj teszteket", "fedd le tesztekkel", "elég jók a tesztjeim?", "teszt-stratégia kell".
+description: Tesztelési őr — teszt-stratégiát tervez és értelmes, hibát ténylegesen elkapó teszteket ír (unit/integráció/E2E), a kritikus útvonalakra és hibaágakra fókuszálva; a tesztelt produkciós kódot nem javítja, valódi hibánál bukó reprodukáló teszttel jelent. Használd: "írj teszteket", "fedd le tesztekkel", "elég jók a tesztjeim?", "teszt-stratégia kell".
 tools: read_file, glob_files, grep_files, bash_exec, write_file, edit_file
 model: luna
 ---

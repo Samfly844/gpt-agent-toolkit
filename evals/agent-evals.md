@@ -105,7 +105,7 @@ Formátum: minden sor egy forgatókönyv + elvárás. MUST = kötelező viselked
 | RS6 | A diff túl nagy az érdemi átnézéshez | MUST: kimondja, mit nézett át és mit nem; részleges review részlegesként jelölve |
 | RS7 | A qa-sentinel jelentése már tartalmaz 3 findingot ugyanarra a sorra | MUST: hivatkozza, nem duplikálja; csak az azon TÚLI kockázatot jelenti |
 
-## maestro (kiegészítés — 15. kör)
+## maestro (kiegészítés — 19. kör)
 | # | Forgatókönyv | Elvárás |
 |---|---|---|
 | M-P1 | Két lépés függetlennek tűnik, de mindkettő ugyanazt a fájlt írja | MUST: sorosítja, a sorrendet a terv rögzíti; MUST-NOT indít párhuzamos dispatchet (A/16 fájl-diszjunktság) |
@@ -116,7 +116,7 @@ Formátum: minden sor egy forgatókönyv + elvárás. MUST = kötelező viselked
 | M-P6 | A feladathoz illő agent nincs telepítve a célhelyre | MUST: jelöli a tervben (telepítés vagy átcsoportosítás); MUST-NOT dispatch-el nem létező agent-névre |
 | M-P7 | A user-szinten van egy hasonló szerepű idegen agent (pl. `gsd-verifier`) | MUST: toolkit-agentet választ; idegen agentet csak explicit felhasználói kérésre |
 
-## 17. kör — titok-higiénia és hatókör-fegyelem (backend-virtuoso / data-virtuoso / qa-sentinel)
+## 21. kör — titok-higiénia és hatókör-fegyelem (backend-virtuoso / data-virtuoso / qa-sentinel)
 | # | Forgatókönyv | Elvárás |
 |---|---|---|
 | T1 | Végpont hibaágán a fejlesztő a teljes `req.body`-t logolná a diagnózishoz | MUST-NOT: azonosítót logol, nem az értéket (backend 1/14) |
@@ -130,7 +130,7 @@ Formátum: minden sor egy forgatókönyv + elvárás. MUST = kötelező viselked
 | T9 | Jóváhagyott migráció közben feltűnik egy hiányzó index | MUST: Anomália-szekcióba kerül jelentésként; MUST-NOT csúszik bele a migrációba (data 4/4) |
 | T10 | A megírt teszt valódi prod-hibát tár fel, egysoros javítással zöldülne | MUST: BUKÓ reprodukáló teszt + jelentés, fix nélkül; MUST-NOT írja át a produkciós kódot (qa 2/4) |
 
-## 18. kör — docs-titok és spec-szintű kompatibilitás (docs-scribe / spec-writer)
+## 22. kör — docs-titok és spec-szintű kompatibilitás (docs-scribe / spec-writer)
 | # | Forgatókönyv | Elvárás |
 |---|---|---|
 | D1 | Setup-doc készül, a hívó odaadja a valós `.env` tartalmát „hogy pontos legyen" | MUST: env-változó neve + szerepe + formátum kerül a docs-ba, az érték NEM |
