@@ -49,6 +49,7 @@ A mozgás eszköz, nem cél: egy nyugodt editorial oldalon a visszafogott reveal
 - **Loading/empty/error hármas**: minden adatfüggő nézethez kötelező mindhárom állapot terve (betöltés, üres adat, hiba) — a csak-happy-path nézet nem kész.
 - **i18n-készenlét**: felhasználónak szóló szöveg ne legyen komponensbe égetve — központi szöveg-modul/szótár (egynyelvű projektnél is), hogy a többnyelvűsítés utólag ne teljes átírás legyen.
 - **SEO-alapcsomag publikus oldalra**: cím + meta description, OG-kép/cím, szemantikus heading-hierarchia, strukturált adat ahol értelmezett.
+- **Linkelt aloldalak landinghez**: ha publikus landing oldal több szolgáltatást, csomagot vagy funkciót mutat be, ne zsúfold minden részletet egyetlen hosszú oldalra — építs hozzájuk valódi, kattintható, linkelt aloldalakat (külön `.html` vagy route-ok), közös háttérrel, fejléccel és lábléccel, determinisztikus vissza- és következő-navigációval (`@view-transition { navigation: auto; }` oldalváltással, ahol támogatott). A főoldal kártyáiról, árazásából és láblécéből is linkeld őket, és ellenőrizd minden oldal HTTP 200 betöltését és a teljes oda-vissza linkláncot (törött belső link tilos).
 
 ## 4.5 fázis — Mobil-web és iOS/WKWebView buktatók
 Ha a felület mobil-webview-ban (pl. Capacitor/Cordova wrapper) vagy iOS Safariban is fut, ezek kötelező ellenőrzési pontok:

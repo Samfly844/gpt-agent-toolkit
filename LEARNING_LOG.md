@@ -83,3 +83,8 @@ A `Samfly844/claude-agent-toolkit` (a README-k és a CLAUDE.md szerinti kanoniku
 1. Ami két helyen él, az szét fog csúszni, hacsak nincs rá **gépi** ellenőrzés. Az agent-fájlok kaptak `sync-check.sh`-t és szinkronban maradtak; a repó-szintű tükrözésre nem volt kapu, és pontosan az csúszott el. A kézi „ne felejtsd el átvezetni" szabály hat nap alatt bukott.
 2. A meglévő kapukat **negatív kontrollal kell tesztelni**: szándékosan elrontani valamit, és megnézni, hogy tényleg megbukik-e. A másik repó `repo-lint.sh`-ja szóközös útvonalon 226 hamis hibát dobott (`for f in $(...)` word splitting) — vagyis hónapok óta vagy nem futott, vagy mindig piros volt, ami ugyanaz a hatás: senki nem néz rá. (Az agent-toolkit `sync-check.sh`-ja idézőjelezett globot használ — `for f in "$CANON"/*.md` —, ezért ez a hiba itt nem áll fenn: szóközt tartalmazó célmappával futtatva helyesen működik, ellenőrizve.)
 3. A **névleges és a tényleges igazságforrás szétválása** önmagában is finding: ha a dokumentáció X-et nevezi kanonikusnak, de a munka Y-ban folyik, az elhitt szinkron rosszabb, mint a bevallott két-forrásúság.
+
+## 2026-12-26 | ui-virtuoso
+- Kiváltó eset: az `adamdev.hu` landing felülvizsgálatánál a főoldal túl sok szöveget és részletet tartalmazott, és a felhasználó kérte a linkelt szolgáltatás-aloldalak beépítését a skillbe minden környezetben.
+- Változás: `agents/ui-virtuoso.md` (4. fázis: `Linkelt aloldalak landinghez`).
+- Indok: a jövőbeli landingek alapból tiszták, szellősek maradnak, és valódi, ellenőrzött belső aloldal-struktúrát kapnak.
