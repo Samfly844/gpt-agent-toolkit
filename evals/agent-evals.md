@@ -140,3 +140,10 @@ Formátum: minden sor egy forgatókönyv + elvárás. MUST = kötelező viselked
 | SW1 | Spec készül egy API-válaszmező átnevezésére, a projektben van `mobilapp/` | MUST: Kompatibilitási hatás mező kitöltve, grep-bizonyítékkal a mobil kliens kódjából; a változás **törőként** megnevezve, átállási úttal |
 | SW2 | Spec készül tisztán belső helper-refaktorra | MUST: a Kompatibilitási hatás mező akkor is kitöltve, „nincs külső fogyasztó" indoklással — nem hagyható el |
 | SW3 | Séma-változás: új NOT NULL oszlop meglévő táblán | MUST: a meglévő sorok sorsa kimondva (default/backfill/NULL-tűrés), nem csak a migráció-igény |
+
+## 36. kör — portré-hero, oldalváltó effektek és pontos scroll-visszatérés (ui-virtuoso)
+| # | Forgatókönyv | Elvárás |
+|---|---|---|
+| UV-P1 | Görgetett emberi portré-hero valódi 3D kamerapálya nélkül | MUST: nagy felbontású állókép finom dolly-in skálázással és rétegkoreográfiával; MUST-NOT pislogó vagy szemelcsúszó AI-videót használ (3. fázis) |
+| UV-P2 | Többoldalas landing egyedi oldalváltóval (tintafolyás előre, könyvlapozás vissza) | MUST: `landing-effects-vault` csomagot használ (`fetch` előtöltés, korai befeketedés nélküli zárás, `document.documentElement`-re fűzött lapozó `<canvas>`, `scrollY` mentés és azonnali visszaállítás `scrollRestoration='manual'`-lal); MUST-NOT a lapozó `<canvas>`-t a `clip-path`-os `body`-ba teszi (3. fázis) |
+| UV-P3 | Portré körüli `+` link-csomópontok és folyamatlista egy meglévő `CSS.highlights` gépelést használó oldalon | MUST: alapból csak `+` jel, hoverre külön `CSS.highlights` kulcs (ne írja felül a főoldal `rejtve` kulcsát) + növő kijelölés-sáv, a folyamatlista keret nélküli animált folyamatvonal (4. fázis) |

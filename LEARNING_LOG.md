@@ -88,3 +88,8 @@ A `Samfly844/claude-agent-toolkit` (a README-k és a CLAUDE.md szerinti kanoniku
 - Kiváltó eset: az `adamdev.hu` landing felülvizsgálatánál a főoldal túl sok szöveget és részletet tartalmazott, és a felhasználó kérte a linkelt szolgáltatás-aloldalak beépítését a skillbe minden környezetben.
 - Változás: `agents/ui-virtuoso.md` (4. fázis: `Linkelt aloldalak landinghez`).
 - Indok: a jövőbeli landingek alapból tiszták, szellősek maradnak, és valódi, ellenőrzött belső aloldal-struktúrát kapnak.
+
+## 2026-12-27 | ui-virtuoso
+- Kiváltó eset: az `adamdev.hu` görgetős portré-hero és oldalváltó effektek építése közben azonosított minták (állókép dolly-in pislogó videó helyett, `landing-effects-vault` fekete többfoltos tintafolyás és könyv-/újságlapozó sarokfelhajtás pontos `scrollY` visszatéréssel, portré körüli `+` csomópontok).
+- Változás: `agents/ui-virtuoso.md` (3. és 4. fázis) + `evals/agent-evals.md` (`UV-P1`–`UV-P3`).
+- Indok: mindkét toolkit és a GitHub-tükör szinkronban maradjon több gépen is.
